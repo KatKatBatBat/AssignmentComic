@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MyWorld</title>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <style>
+
+    /* scrollbar */
+
+    ::selection {
+      color: red;
+      background: black;
+    }
+    
+    /* width */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #3003d9; 
+}
+ 
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #ffffff; 
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #f9e6cf; 
+}
+
+    div.scroll-container {
+      overflow-x: auto;
+      overflow-y: hidden;
+      white-space: nowrap;
+      padding: 10px;
+      background-color: #3003d9;
+      width: 220px;
+      height: 220px;
+    }
+
+    /* ONLY removes the whitespace gap on divs with the "no-gap" class */
+    div.no-gap {
+      font-size: 0;
+      position: relative;
+    }
+
+    div.scroll-container img {
+      padding: 0px;
+      margin: 0;
+      cursor: help;
+    }
+
+    /* Class to shift the Panel 6 image upward */
+    .panel-six-shift {
+      position: relative;
+      top: -30px;
+      left: -20px;
+    }
+
+    #triangle-right {
+      width: 0;
+      height: 0;
+      border-top: 25px solid transparent;
+      border-left: 50px solid #555;
+      border-bottom: 25px solid transparent;
+      position: relative;
+      top: 20px;
+      cursor: pointer;
+    }
+
+    /* Give the paragraph its font size back */
+    div.no-gap p {
+      font-size: 16px;
+      color: #000000;
+    }
+
+    #position {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 50vh;
+      text-align: center;
+      position: relative;
+    }
+
+    .scroll-container[data-panel="4"],
+    .scroll-container[data-panel="6"] {
+      background-color: #f9e6cf;
+    }
+
+    .scroll-container[data-panel="6"] {
+      width: 320px;
+      height: 300px;
+    }
+
+    .scroll-container[data-panel="10"] {
+      width: 320px;
+      height: 3000px;
+      background-color: #f9e6cf;
+      overflow-x: hidden;
+    }
+
+    .scroll-container[data-panel="11"] {
+      background-color: #000000;
+    }
+
+    .scroll-container[data-panel="12"] {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 1000vh;
+      background-color: #f9e6cf;
+      overflow-x: hidden;
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+
+    .scroll-container[data-panel="13"] {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      padding: 0;
+      background-color: #3003d9;
+      overflow-x: hidden;
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+
+    body[data-panel="13"] h2,
+    body[data-panel="13"] p,
+    body[data-panel="13"] div.no-gap p {
+      color: #3003d9;
+      background-color: #3003d9;
+    }
+    
+    
+     body[data-panel="7"] {
+      background-color: #3003d9;
+    }
+
+    body[data-panel="13"] {
+      background-color: #3003d9;
+    }
+
+    body[data-panel="13"] #triangle-right {
+      border-left-color: #3003d9;
+    }
+
+    body[data-panel="13"] #triangle-right:hover {
+      border-left-color: #ffffff;
+    }
+    
+     body[data-panel="14"] {
+      background-color: #3003d9;
+    }
+
+    
+
+    .scroll-container[data-panel="15"],
+    .scroll-container[data-panel="16"] {
+      overflow-x: hidden;
+      overflow-y: visible;
+      background-color: #7dff6e;
+    }
+    
+      .scroll-container[data-panel="16"] {
+     
+     
+      height: 50vh;
+      padding: 0;
+      margin: 0;
+      
+    }
+    
+         .scroll-container[data-panel="17"],  .scroll-container[data-panel="18"] {
+     
+     
+     background-color: black;
+      padding: 0;
+      margin: 0;
+      
+    }
+    
+    body[data-panel="17"],  body[data-panel="18"]{
+      background-color: black;
+    }
+
+
+    .scroll-container[data-panel="19"] {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+      z-index: 9;
+      background-color: #7dff6e;
+    }
+    
+    .shape{
+      width: 10vw;
+  aspect-ratio: 1 / 1; /* Keeps it a square as the screen resizes */
+  background-color: #000000;
+  position: absolute;
+  z-index: 300;
+  left: 37%;
+  top: 55%;
+    }
+    
+    
+
+    body[data-panel="5"],
+    body[data-panel="8"] {
+      background-color: #000000ff;
+    }
+    
+    body[data-panel="16"]{
+      background-color:#3003d9;
+      color:#3003d9;
+    }
+
+    /* PANEL 13 */
+
+    .panel-thirteen {
+      position: relative;
+      width: 100vw;
+      height: 2000px;
+    }
+
+    .panel-thirteen img {
+      position: absolute;
+      top: 250px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1500px;
+      height: 1500px;
+    }
+
+    /* I ignore */
+
+    .panel-thirteen #hi {
+      position: absolute;
+      top: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      margin: 0;
+      font-size: 40px;
+      color: white;
+      z-index: 2;
+    }
+
+    /* those little things */
+
+    .panel-thirteen #hi2 {
+      position: absolute;
+      top: 1700px;
+      left: 50%;
+      transform: translateX(-50%);
+      margin: 0;
+      font-size: 40px;
+      color: white;
+      z-index: 2;
+    }
+
+.image-container {
+  position: relative;
+  width: 100%;
+}
+    
+  
+
+.image-container img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.square {
+  position: absolute;
+  width: 40%;
+  aspect-ratio: 1 / 1;
+  background-color: black;
+  left: 45%;
+  top: 5%;
+  animation: myAnimation 1s steps(1, end);
+ 
+  animation-iteration-count: infinite; /* Loops the animation forever */
+}
+    
+  
+    #spread{
+      font-size: large;
+      color: black;
+      position: absolute;
+      bottom: 50px;
+    }
+    #stay{
+      position: absolute;
+  width: 40%;
+  color: black;
+  background-color: black;
+  left: 5%;
+  top: 5%;
+     
+      font-size: 9px;
+    z-index: 90;
+      
+    }
+    
+    #stay:hover{
+      red;
+    }
+    
+    #cite{
+      width: 300px;
+      line-height:1.5;
+    }
+    
+    @keyframes myAnimation {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  10% { transform: translate(-1px, -2px) rotate(-1deg); }
+  20% { transform: translate(-3px, 0px) rotate(1deg); }
+  30% { transform: translate(3px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  50% { transform: translate(-1px, 2px) rotate(-1deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+  70% { transform: translate(3px, 1px) rotate(-1deg); }
+  80% { transform: translate(-1px, -1px) rotate(1deg); }
+  90% { transform: translate(1px, 2px) rotate(0deg); }
+  100% { transform: translate(1px, -2px) rotate(-1deg); }
+            
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>My World...</h2>
+  <p>Click the triangle to proceed</p>
+ <audio  id="sound" loop><source src="watur.mp3" type="audio/mpeg"></audio>
+  <div id="position">
+
+    <div class="scroll-container">
+
+      <div id="panel1">
+
+        <!-- Index 0 -->
+        <img class="comic-panel" src="images/ComicPanelPixels/1.png" alt="Panel 1" width="200" height="200">
+
+        <!-- Index 1 -->
+        <img class="comic-panel" src="images/ComicPanelPixels/2.png" alt="Panel 2" style="display: none;" width="200" height="200">
+
+        <!-- Index 2 -->
+        <img class="comic-panel" src="images/ComicPanelPixels/3.png" alt="Panel 3" style="display: none;" width="200" height="200">
+
+        <!-- Index 3 (Keeps original spacing) -->
+        <div class="comic-panel" style="display: none;">
+
+          <img src="images/ComicPanelPixels/9.png" alt="Panel 4" width="200" height="200">
+
+          <img src="images/ComicPanelPixels/Title4.png" alt="Panel 4" width="200" height="200">
+
+          <img src="images/ComicPanelPixels/9.png" alt="Panel 4" width="200" height="200">
+
+        </div>
+
+        <!-- Index 4 -->
+        <img class="comic-panel" src="images/ComicPanelPixels/4.png" alt="Panel 5" style="display: none;" width="200" height="200">
+
+        <!-- Index 5 -->
+        <img class="comic-panel" src="images/ComicPanelPixels/7.png" alt="Panel 5" style="display: none;" width="200" height="200">
+
+        <!-- Index 6 (Your Panel 6) -->
+        <img class="comic-panel panel-six-shift" src="images/ComicPanelPixels/5.png" alt="Panel 6" style="display: none;" width="350" height="350">
+
+        <!-- Index 7 -->
+        <img class="comic-panel" src="images/ComicPanelPixels/6.png" alt="Panel 6" style="display: none; position: absolute; top: 80%;" width="100" height="100">
+
+        <!-- Index 8 -->
+        <img class="comic-panel" src="images/ComicPanelPixels/7.png" alt="Panel 5" style="display: none;" width="300" height="300">
+
+        <!-- Index 9 (Panels 8 & 9 touching via "no-gap" class) -->
+        <div class="comic-panel no-gap" style="display: none;">
+
+          <img src="images/ComicPanelPixels/8.png" alt="Panel 8" width="200" height="200">
+
+          <img src="images/ComicPanelPixels/9.png" alt="Panel 9" width="200" height="200">
+
+          <img src="images/ComicPanelPixels/9.png" alt="Panel 9" width="200" height="200">
+
+          <img src="images/ComicPanelPixels/9.png" alt="Panel 9" width="200" height="200">
+
+          <img src="images/ComicPanelPixels/9.png" alt="Panel 9" width="200" height="200">
+
+          <img src="images/ComicPanelPixels/9.png" alt="Panel 9" width="200" height="200">
+
+          <img src="images/ComicPanelPixels/9.png" alt="Panel 9" width="200" height="200">
+
+          <img src="images/ComicPanelPixels/10.png" alt="Panel 10" width="200" height="200">
+
+          <p style="position: absolute; bottom: 100px; right: 1000px; margin: 0;">
+            its just so..
+          </p>
+
+          <p style="position: absolute; bottom: 100px; right: 100px; margin: 0;">
+            its so nice here
+          </p>
+
+        </div>
+
+        <!-- Index 10 -->
+        <div class="comic-panel no-gap" style="display: none;">
+
+          <p style="position: absolute; bottom: 100px; right: 100px; margin: 0;">
+            its just so..
+          </p>
+
+          <p style="position: absolute; bottom: -910px; right: -100px; margin: 0;">
+            its just so..
+          </p>
+
+          <p style="position: absolute; bottom: -2600px; right: 90px; margin: 0;">
+            right
+          </p>
+
+          <img src="images/ComicPanelPixels/11.png" alt="Panel 10" style="position: relative; top: 2800px;" width="200" height="200">
+
+        </div>
+
+        <!-- Index 11 -->
+        <div class="comic-panel no-gap" style="display: none;">
+          
+         
+        </div>
+
+        <!-- Index 12 -->
+        <div class="comic-panel no-gap" style="display: none; width: auto; height: 90px;">
+
+          <img src="images/ComicPanelPixels/12.png" alt="Panel 11" style="position: relative; top: -20px;" width="400" height="400">
+
+          <p style="position: absolute; bottom: -90%; right: 100px; margin: 0; font-size: 40px;">
+            oh. right.
+          </p>
+
+        </div>
+
+        <!-- Index 13 -->
+        <div class="comic-panel no-gap panel-thirteen" style="display: none;">
+
+          <img src="images/ComicPanelPixels/13.png" alt="Panel 13">
+
+          <h3 id="hi">
+            I ignore
+          </h3>
+
+          <h3 id="hi2">
+            those little things
+          </h3>
+
+        </div>
+
+        <!-- Index 14 -->
+        <div class="comic-panel no-gap" style="display: none;">
+
+          <img src="images/ComicPanelPixels/14.png" alt="Panel 14" width="200" height="200">
+
+        </div>
+
+        <!-- Index 15 -->
+        <img class="comic-panel panel-six-shift" src="images/ComicPanelPixels/15-1.png" alt="Panel 15" style="display: none;" width="350" height="350">
+
+        <!-- Index 16 -->
+        <div class="comic-panel no-gap" style="display: none; height: 2000px;">
+
+          <img src="images/ComicPanelPixels/15-2.png" alt="Panel 16" style="position: relative; top: -10px; left: -20px;" width="250" height="250">
+          <h1 id="spread">It spreads no matter whats done</h1>
+        </div>
+        
+         <div class="comic-panel no-gap" style="display: none; height: 20px;">
+
+        
+          <h4 style="color: #3003d9; font-size: large;">so stay.</h4>
+           
+           
+        </div>
+        
+             <div class="comic-panel no-gap" style="display: none; height: 20px;">
+
+        
+          <h4 style="color: #3003d9; font-size: large;">stay.</h4>
+           
+           
+        </div>
+        
+
+        <!-- Index 18 -->
+        <div class="comic-panel no-gap" style="display: none; width: 100vw; height: 100vh;">
+        
+          
+         <div class="comic-panel no-gap panel-seventeen">
+
+  <div class="image-container">
+   
+    <img src="images/ComicPanelPixels/16.png" alt="Panel 17">
+
+    <div class="square"><h4 id="stay">stay in your world</h4></div>
+
+  </div>
+
+</div>
+          
+          
+        </div>
+
+      </div>
+    </div>
+
+    <div id="triangle-right" onclick="nextImage()"></div>
+
+  </div>
+  
+  <p id="cite"><br>Inspired by the page flip technique, toilet bound goodnight punpun!<br><br>Main text that inspired the piece was: "Except here each hyperframe may be of a different shape and size and expand beyond screen area, requiring us to move the window of the screen to view the full narrative before moving to the next hyperframe."</p>
+ 
+  
+
+  <script>
+
+  let currentIndex = 0;
+  let isTransitioning = false;
+
+  const panels = document.querySelectorAll('#panel1 > .comic-panel');
+  const container = document.querySelector('.scroll-container');
+
+  // Initialize first panel
+  container.dataset.panel = currentIndex;
+  document.body.dataset.panel = currentIndex;
+
+
+  // NEXT PANEL FUNCTION
+
+  function nextImage() {
+
+    // Prevent additional clicks during the delay
+    if (isTransitioning) {
+      return;
+    }
+
+    // Special delayed click from index 17 to index 18
+    if (currentIndex === 17) {
+
+      isTransitioning = true;
+
+      setTimeout(function() {
+
+        advancePanel();
+
+        isTransitioning = false;
+
+      }, 500);
+
+      return;
+    }
+
+    // Normal transition
+    advancePanel();
+
+  }
+
+
+  // PANEL ADVANCEMENT FUNCTION
+
+  function advancePanel() {
+
+    // Hide current panel
+    panels[currentIndex].style.display = 'none';
+
+    // Advance index
+    currentIndex++;
+
+    // Loop back if necessary
+    if (currentIndex >= panels.length) {
+      currentIndex = 0;
+    }
+
+    // Show next panel
+    panels[currentIndex].style.display = 'inline-block';
+
+    // Update panel styling
+    container.dataset.panel = currentIndex;
+    document.body.dataset.panel = currentIndex;
+
+    // Reset scroll position
+    container.scrollTop = 0;
+    container.scrollLeft = 0;
+
+    // Reset animations
+    $("#hi, #hi2").stop(true, true).hide();
+
+    // Audio control
+    if (currentIndex >= 4 && currentIndex !== 19) {
+
+      document.getElementById("sound").play();
+
+    } else if (currentIndex === 11 || currentIndex === 19) {
+
+      document.getElementById("sound").pause();
+
+    }
+
+    // Fade in "I ignore" when entering Panel 13
+    if (currentIndex === 13) {
+
+      $("#hi").fadeIn(1200);
+
+    }
+
+  }
+
+
+  // PANEL 13 SCROLL EFFECT
+
+  $(container).on("scroll", function() {
+
+    // Only activate on Panel 13
+    if (currentIndex !== 13) {
+      return;
+    }
+
+    let scrollPosition = container.scrollTop;
+
+    // Fade in "those little things" after scrolling 900px
+    if (scrollPosition > 900) {
+
+      $("#hi2").stop(true).fadeIn(1200);
+
+    }
+
+  });
+
+</script>
+</body>
+</html>
